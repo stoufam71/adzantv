@@ -43,13 +43,25 @@ jobs:
             const latest = releases[0];
             console.log('Promoting version codes:', latest.versionCodes);
 
+            const fs = require('fs');
+            const path = require('path');
+            const notesDir = 'app/src/main/play/release-notes';
+            const releaseNotes = [];
+            for (const locale of fs.readdirSync(notesDir)) {
+              const file = path.join(notesDir, locale, 'default.txt');
+              if (fs.existsSync(file)) {
+                releaseNotes.push({ language: locale, text: fs.readFileSync(file, 'utf8').trim() });
+              }
+            }
+            console.log('Release notes locales:', releaseNotes.map(n => n.language));
+
             await play.edits.tracks.update({
               packageName, editId, track: 'production',
               requestBody: {
                 track: 'production',
                 releases: [{
                   versionCodes: latest.versionCodes,
-                  releaseNotes: latest.releaseNotes,
+                  releaseNotes,
                   status: 'completed'
                 }]
               }
