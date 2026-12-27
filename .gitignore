@@ -12,6 +12,8 @@ backups/
 keystore.properties
 *.jks
 *.keystore
+# Google Play service account key
+play-service-account.json
 # Firebase config holds an API key; download with: firebase apps:sdkconfig ANDROID --project adhantv-28a70 -o app/google-services.json
 app/google-services.json
 .firebase/
