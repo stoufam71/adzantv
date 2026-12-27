@@ -20,8 +20,8 @@ android {
     applicationId = "id.adzantv"
     minSdk = 28
     targetSdk = 36
-    versionCode = 3
-    versionName = "1.0.2" // semantic version; also names the APK and AAB below
+    versionCode = 4
+    versionName = "1.0.3" // semantic version; also names the APK and AAB below
   }
   signingConfigs {
     if (uploadStoreFile != null) {
