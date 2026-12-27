@@ -1,7 +1,1 @@
-First release of Adzan TV on Google Play.
-
-• Automatic adhan at every obligatory prayer time
-• Official Kemenag prayer schedule for your regency or city
-• Reminder before the adhan
-• Screensaver with clock, schedule and countdown
-• Automatic city detection
+• Open the app directly from the adhan's system media control
