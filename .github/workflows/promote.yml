@@ -1,0 +1,65 @@
+name: Promote to Production
+
+on:
+  workflow_dispatch:
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Promote internal to production
+        run: |
+          npm install googleapis
+          node << 'SCRIPT'
+          const { google } = require('googleapis');
+
+          async function promote() {
+            const auth = new google.auth.GoogleAuth({
+              credentials: JSON.parse(process.env.PLAY_SERVICE_ACCOUNT_JSON),
+              scopes: ['https://www.googleapis.com/auth/androidpublisher']
+            });
+
+            const play = google.androidpublisher({ version: 'v3', auth });
+            const packageName = 'id.adzantv';
+
+            const edit = await play.edits.insert({ packageName });
+            const editId = edit.data.id;
+
+            const internal = await play.edits.tracks.get({
+              packageName, editId, track: 'internal'
+            });
+
+            const releases = internal.data.releases;
+            if (!releases || releases.length === 0) {
+              throw new Error('No releases on internal track');
+            }
+
+            const latest = releases[0];
+            console.log('Promoting version codes:', latest.versionCodes);
+
+            await play.edits.tracks.update({
+              packageName, editId, track: 'production',
+              requestBody: {
+                track: 'production',
+                releases: [{
+                  versionCodes: latest.versionCodes,
+                  releaseNotes: latest.releaseNotes,
+                  status: 'completed'
+                }]
+              }
+            });
+
+            await play.edits.commit({ packageName, editId });
+            console.log('Promoted to production');
+          }
+
+          promote().catch(err => { console.error(err.message); process.exit(1); });
+          SCRIPT
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
