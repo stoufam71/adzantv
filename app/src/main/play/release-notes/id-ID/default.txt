@@ -1,0 +1,7 @@
+Rilis pertama Adzan TV di Google Play.
+
+• Adzan otomatis di setiap waktu shalat wajib
+• Jadwal shalat resmi Kemenag RI untuk kabupaten/kota Anda
+• Pengingat sebelum adzan
+• Screensaver dengan jam, jadwal, dan hitung mundur
+• Deteksi kota otomatis
